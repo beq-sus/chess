@@ -120,4 +120,7 @@ public class Grid {
     public static Piece[][] getBoard() {
         return board;
     }
+    public static void setBoard(Piece[][] board) {
+        Grid.board = board;
+    }
 }

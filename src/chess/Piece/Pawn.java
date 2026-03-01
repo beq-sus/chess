@@ -1,5 +1,6 @@
 package chess.Piece;
 
+import chess.Board.Grid;
 import chess.Board.Position;
 
 public class Pawn extends Piece{
@@ -27,6 +28,9 @@ public class Pawn extends Piece{
 
         int rowDiff = b.getRow() - a.getRow();
         int colDiff = b.getCol() - a.getCol();
+        int fr = a.getRow(), fc = a.getCol();
+        int tr = b.getRow(), tc = b.getCol();
+        Piece[][] board = Grid.getBoard();
 
         if (Math.abs(rowDiff) == 1 && Math.abs(colDiff) == 1){
             if (color == "w" && colDiff < 0){
@@ -37,7 +41,8 @@ public class Pawn extends Piece{
         }
 
 
-        if (rowDiff != 0)return false;
+        if (rowDiff != 0 || board[tc][tr] != null)return false;
+        
 
         if(Math.abs(colDiff) <= 2){
             if (firstMove && Math.abs(colDiff) == 2){
