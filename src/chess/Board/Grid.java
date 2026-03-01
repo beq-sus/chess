@@ -46,7 +46,7 @@ public class Grid {
             System.out.print(cnt-- + " ");
             for (Piece row : col){
                 if (row == null){
-                    System.out.print(" ⁃ ");
+                    System.out.print( "-" + "\u3000");
                 } else {
                     System.out.print(row.getPiece() + " ");
                 }
